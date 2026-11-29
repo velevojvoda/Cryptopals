@@ -7,3 +7,11 @@ func SingleByteXOR(in []byte, key byte) []byte {
 	}
 	return out
 }
+
+func RepeatingKeyXOR(in, key []byte) []byte {
+	out := make([]byte, len(in))
+	for i := range in {
+		out[i] = in[i] ^ key[i%len(key)]
+	}
+	return out
+}
