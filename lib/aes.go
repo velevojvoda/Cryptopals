@@ -22,3 +22,16 @@ func DecryptAES(ct, key []byte) ([]byte, error) {
 	}
 	return pt, nil
 }
+
+func CountRepeatedBlocks(ct []byte, blockSize int) int {
+	seen := make(map[string]int)
+	repeats := 0
+	for i := 0; i < len(ct); i += blockSize {
+		block := string(ct[i : i+blockSize])
+		if seen[block] > 0 {
+			repeats++
+		}
+		seen[block]++
+	}
+	return repeats
+}
